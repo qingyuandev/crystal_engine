@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{83F3A74B-BDEB-4337-8732-E311699372C2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party" />
+    <Filter Include="third_party\ufbx" />
+    <Filter Include="asset\models" />
+    <Filter Include="asset">
+      <UniqueIdentifier>{968162F8-8554-44BD-9123-739F9E67E7A8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FbxLoader.cpp"><Filter>src</Filter></ClCompile>
+    <ClInclude Include="src\FbxLoader.h"><Filter>src</Filter></ClInclude>
+    <ClCompile Include="third_party\ufbx\ufbx.c"><Filter>third_party\ufbx</Filter></ClCompile>
+    <ClInclude Include="third_party\ufbx\ufbx.h"><Filter>third_party\ufbx</Filter></ClInclude>
+    <None Include="asset\models\Cube.fbx"><Filter>asset\models</Filter></None>
+    <ClCompile Include="src\Window.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Renderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MeshModel.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClInclude Include="src\Window.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Renderer.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MeshModel.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Check.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <FxCompile Include="asset\MeshVS.hlsl">
+      <Filter>asset</Filter>
+    </FxCompile>
+    <FxCompile Include="asset\MeshPS.hlsl">
+      <Filter>asset</Filter>
+    </FxCompile>
+  </ItemGroup>
+</Project>

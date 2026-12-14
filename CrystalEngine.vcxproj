@@ -1,0 +1,64 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{05C56E74-B18B-4510-80CB-ECE7E272C240}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <PlatformToolset>v145</PlatformToolset>
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalIncludeDirectories>$(IntDir);$(ProjectDir)third_party\ufbx;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+    </ClCompile>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <HeaderFileOutput>$(IntDir)%(Filename).h</HeaderFileOutput>
+      <VariableName>%(Filename)</VariableName>
+    </FxCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>d3d12.lib;dxgi.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\Window.cpp" />
+    <ClCompile Include="src\Renderer.cpp" />
+    <ClCompile Include="src\MeshModel.cpp" />
+    <ClCompile Include="src\FbxLoader.cpp" />
+    <ClCompile Include="third_party\ufbx\ufbx.c"><LanguageStandard_C>stdc11</LanguageStandard_C></ClCompile>
+    <ClInclude Include="src\FbxLoader.h" />
+    <ClInclude Include="third_party\ufbx\ufbx.h" />
+    <None Include="asset\models\Cube.fbx" />
+    <ClInclude Include="src\Window.h" />
+    <ClInclude Include="src\Renderer.h" />
+    <ClInclude Include="src\MeshModel.h" />
+    <ClInclude Include="src\Check.h" />
+    <FxCompile Include="asset\MeshVS.hlsl"><ShaderType>Vertex</ShaderType></FxCompile>
+    <FxCompile Include="asset\MeshPS.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopySampleModel" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)asset\models\Cube.fbx" DestinationFolder="$(OutDir)asset\models" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
